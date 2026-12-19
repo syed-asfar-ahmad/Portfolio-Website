@@ -1,10 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import { useSyncExternalStore } from 'react'
+import { LOGO_SRC } from '@/utils/constants'
 
-const spin = { duration: 1.15, repeat: Infinity, ease: 'linear' as const }
-const spinReverse = { duration: 1.75, repeat: Infinity, ease: 'linear' as const }
+const EASE = [0.22, 1, 0.36, 1] as const
 
 function subscribeToTheme(onStoreChange: () => void) {
   const observer = new MutationObserver(onStoreChange)
@@ -28,67 +29,62 @@ export default function PageLoader() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden backdrop-blur-xl ${
-        isDark ? 'bg-black/95' : 'bg-white/95'
+      transition={{ duration: 0.25 }}
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center ${
+        isDark ? 'bg-black' : 'bg-white'
       }`}
       role="status"
       aria-live="polite"
       aria-label="Loading page"
     >
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div
-          className={`absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${
-            isDark ? 'bg-[#00ABFB]/12' : 'bg-[#00ABFB]/18'
-          }`}
-        />
-        <motion.div
-          className={`absolute left-[20%] top-[28%] h-32 w-32 rounded-full blur-2xl ${
-            isDark ? 'bg-[#00ABFB]/8' : 'bg-[#00ABFB]/14'
-          }`}
-          animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.08, 1] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className={`absolute bottom-[24%] right-[18%] h-28 w-28 rounded-full blur-2xl ${
-            isDark ? 'bg-[#00ABFB]/6' : 'bg-[#00ABFB]/10'
-          }`}
-          animate={{ opacity: [0.25, 0.55, 0.25], scale: [1.05, 1, 1.05] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-        />
-      </div>
+      {/* very soft glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00ABFB]/10 blur-3xl"
+      />
 
-      <div className="relative flex flex-col items-center gap-9">
-        <div className="relative h-[76px] w-[76px]">
+      <div className="relative flex flex-col items-center">
+        {/* logo + ring */}
+        <div className="relative flex h-24 w-24 items-center justify-center">
           <motion.span
-            className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#00ABFB] border-r-[#00ABFB]/25 shadow-[0_0_20px_rgba(0,171,251,0.15)]"
+            aria-hidden
+            className="absolute inset-0 rounded-full border-2 border-[#00ABFB]/15 border-t-[#00ABFB]"
             animate={{ rotate: 360 }}
-            transition={spin}
+            transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
           />
-          <motion.span
-            className="absolute inset-[11px] rounded-full border-[2px] border-transparent border-b-[#00ABFB]/90 border-l-[#00ABFB]/20"
-            animate={{ rotate: -360 }}
-            transition={spinReverse}
-          />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <motion.span
-              className="block h-2.5 w-2.5 rounded-full bg-[#00ABFB] shadow-[0_0_18px_rgba(0,171,251,0.85)]"
-              animate={{ scale: [1, 1.4, 1], opacity: [0.55, 1, 0.55] }}
-              transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+          <motion.div
+            animate={{ scale: [1, 1.06, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <Image
+              src={LOGO_SRC}
+              alt=""
+              width={64}
+              height={64}
+              priority
+              className="h-16 w-16 rounded-full object-cover"
             />
-          </span>
+          </motion.div>
         </div>
 
+        {/* name */}
         <motion.p
-          className={`font-dancing text-2xl font-medium sm:text-3xl ${
-            isDark ? 'text-gray-100' : 'text-gray-800'
-          }`}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.35 }}
+          transition={{ delay: 0.1, duration: 0.5, ease: EASE }}
+          className="mt-7 text-center font-dancing text-2xl text-gray-900 dark:text-white sm:text-3xl"
         >
           Syed Asfar Ahmad Bukhari
         </motion.p>
+
+        {/* progress line */}
+        <div className="mt-5 h-[2px] w-40 overflow-hidden rounded-full bg-gray-200 dark:bg-zinc-800">
+          <motion.div
+            className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#00ABFB] to-transparent"
+            animate={{ x: ['-100%', '200%'] }}
+            transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </div>
       </div>
     </motion.div>
   )

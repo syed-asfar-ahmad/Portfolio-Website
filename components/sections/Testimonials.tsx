@@ -23,17 +23,17 @@ type TestimonialItem = {
 const testimonials: TestimonialItem[] = [
   {
     quote:
-      'I have worked with Asfar, and it was an amazing experience. He is a talented and hardworking developer who consistently delivers quality work. His dedication and creativity made our collaboration smooth and enjoyable. I would highly recommend him to any team.',
-    name: 'Zahida Bibi',
-    title: 'Associate Software Quality Assurance Engineer @ TxLabz',
-    linkedinUrl: 'https://www.linkedin.com/in/zahida-bibi/',
-    image: '/images/logos/ZAHIDA.png',
+      'Asfar Ahmad and I worked together at TxLabz. He’s a capable full stack developer, especially with MERN, and he consistently delivers quality work under pressure. He’s collaborative, proactive, and great to work with. I’d happily recommend him without hesitation.',
+    name: 'Syed Abdullah',
+    title: 'Former Software Engineer @ TxLabz',
+    linkedinUrl: 'https://www.linkedin.com/in/syedabdullah-reactnative/',
+    image: '/images/logos/ABDULLAH.jpg',
   },
   {
     quote:
       "I worked with Asfar Ahmad Bukhari and I highly recommend him. He's a very talented software engineer with great skills and a strong work ethic. Would definitely work with him again.",
     name: 'Ammara Mehmood',
-    title: 'Software Engineer @ TxLabz',
+    title: 'Former Software Engineer @ TxLabz',
     linkedinUrl: 'https://www.linkedin.com/in/ammara-mehmood-696232218/',
     image: '/images/logos/AMMARA.png',
   },
@@ -41,9 +41,17 @@ const testimonials: TestimonialItem[] = [
     quote:
       'I had the pleasure of working with Asfar while I was handling QA and they were leading backend development. I highly recommend them for their strong technical expertise and problem-solving skills. They consistently delivered clean, scalable backend solutions and were always responsive to QA feedback.',
     name: 'Fatima Mujahid',
-    title: 'Software Quality Assurance Engineer @ TxLabz',
+    title: 'Former Software Quality Assurance Engineer @ TxLabz',
     linkedinUrl: 'https://www.linkedin.com/in/fatimamujahid31/',
     image: '/images/logos/FATIMA.png',
+  },
+  {
+    quote:
+      'I have worked with Asfar, and it was an amazing experience. He is a talented and hardworking developer who consistently delivers quality work. His dedication and creativity made our collaboration smooth and enjoyable. I would highly recommend him to any team.',
+    name: 'Zahida Bibi',
+    title: 'Former Associate Software Quality Assurance Engineer @ TxLabz',
+    linkedinUrl: 'https://www.linkedin.com/in/zahida-bibi/',
+    image: '/images/logos/ZAHIDA.png',
   },
   {
     quote:
